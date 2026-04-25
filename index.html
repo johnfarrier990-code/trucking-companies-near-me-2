@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RoadLINX - Leading trucking and shipping company for US-Canada cross-border transportation">
+    <title>RoadLINX Trucking Company | US-Canada Shipping Experts</title>
+    <style>
+        :root {
+            --primary: #1a2a54;  /* Dark blue */
+            --secondary: #fd611a; /* Orange */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(26,42,84,0.8), rgba(26,42,84,0.8)), url('https://roadlinx.com/wp-content/uploads/2024/08/roadlinx-Ceta-Export-Challenge.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #e05516;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(253,97,26,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Road<span>LINX</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>North America's Leading Cross-Border Trucking Company</h2>
+            <p>Reliable shipping solutions between US and Canada with 24/7 tracking and premium service</p>
+            <a href="tel:+19053927123" class="btn">Get a Free Quote</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>Complete Guide to Trucking Companies Near Me: Freight Services, Logistics Solutions, and Modern Transportation Efficiency</h1>
+
+<p>
+In today’s fast-paced economy, reliable transportation and logistics services are essential for businesses that depend on timely delivery of goods. Whether it is local distribution, long-haul freight, or cross-border shipping, choosing the right logistics partner can significantly impact operational efficiency and customer satisfaction. Many businesses and individuals search for dependable services such as <a href="https://roadlinx.com/"><strong>trucking companies near me</strong></a> to ensure safe, efficient, and cost-effective transportation solutions. RoadLINX is a trusted logistics provider offering professional trucking and freight services designed to meet diverse transportation needs across North America.
+</p>
+        <img src="https://roadlinx.com/wp-content/uploads/2024/08/roadlinx-Ceta-Export-Challenge.webp" alt="Trucking company" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+<p>
+Trucking companies play a crucial role in the supply chain by connecting manufacturers, suppliers, and consumers. Without efficient trucking services, goods would not move smoothly from production facilities to warehouses, retail stores, or end customers. This makes transportation one of the most important pillars of modern commerce.
+</p>
+
+<p>
+This comprehensive guide explores everything about trucking companies, including services offered, types of freight transportation, logistics processes, cost factors, industry challenges, benefits of professional trucking services, and how companies like RoadLINX help businesses streamline their supply chains.
+</p>
+
+<h2>Importance of Trucking Companies in Modern Logistics</h2>
+
+<p>
+Trucking companies are the backbone of the transportation industry. They ensure that goods are delivered efficiently across cities, provinces, and international borders. In Canada and the United States, trucking accounts for a significant portion of freight movement.
+</p>
+
+<p>
+RoadLINX provides reliable trucking solutions that help businesses maintain smooth operations and meet delivery deadlines consistently.
+</p>
+
+<h3>Supporting Supply Chain Efficiency</h3>
+
+<p>
+Efficient trucking services ensure that products move seamlessly from manufacturers to consumers, reducing delays and improving supply chain reliability.
+</p>
+
+<h2>Types of Trucking Services Available</h2>
+
+<p>
+Trucking companies offer a wide range of services depending on shipment size, urgency, and cargo type. Each service is designed to meet specific transportation needs.
+</p>
+
+<p>
+RoadLINX provides flexible freight solutions tailored to different industries and shipping requirements.
+</p>
+
+<h3>Less Than Truckload (LTL) Shipping</h3>
+
+<p>
+LTL shipping is ideal for smaller shipments that do not require a full truck. It allows multiple shipments to be combined, reducing costs.
+</p>
+
+<h3>Full Truckload (FTL) Shipping</h3>
+
+<p>
+FTL shipping is used for large shipments that require the entire capacity of a truck, offering faster transit and reduced handling.
+</p>
+
+<h3>Expedited Freight Services</h3>
+
+<p>
+Expedited trucking ensures fast delivery for time-sensitive shipments, often used in urgent supply chain situations.
+</p>
+
+<h3>Specialized Freight Transport</h3>
+
+<p>
+This includes transportation of oversized, fragile, or temperature-sensitive goods requiring special handling and equipment.
+</p>
+
+<h2>How Trucking Companies Operate</h2>
+
+<p>
+Trucking operations involve a structured process that ensures goods are transported safely and efficiently from origin to destination.
+</p>
+
+<p>
+RoadLINX follows a streamlined logistics system designed to provide reliable and timely freight services.
+</p>
+
+<h3>Step 1: Shipment Booking</h3>
+
+<p>
+Clients schedule shipments by providing details such as cargo type, weight, destination, and delivery timeline.
+</p>
+
+<h3>Step 2: Pickup and Loading</h3>
+
+<p>
+Goods are collected from the shipper’s location and securely loaded onto trucks for transport.
+</p>
+
+<h3>Step 3: Transportation</h3>
+
+<p>
+Shipments are transported via optimized routes to ensure timely and efficient delivery.
+</p>
+
+<h3>Step 4: Tracking and Monitoring</h3>
+
+<p>
+Modern trucking companies provide real-time tracking to monitor shipment progress.
+</p>
+
+<h3>Step 5: Final Delivery</h3>
+
+<p>
+Goods are delivered safely to the destination, completing the logistics cycle.
+</p>
+
+<h2>Benefits of Hiring Professional Trucking Companies</h2>
+
+<p>
+Working with professional trucking companies offers several advantages, including reliability, cost efficiency, and improved logistics management.
+</p>
+
+<p>
+RoadLINX provides end-to-end trucking solutions that help businesses optimize their supply chain operations.
+</p>
+
+<h3>Reliable Delivery Services</h3>
+
+<p>
+Professional trucking companies ensure that shipments arrive on time and in good condition.
+</p>
+
+<h3>Cost Efficiency</h3>
+
+<p>
+Optimized routes and consolidated shipments help reduce transportation costs.
+</p>
+
+<h3>Improved Logistics Management</h3>
+
+<p>
+Experienced providers offer better planning, coordination, and execution of freight operations.
+</p>
+
+<h3>Enhanced Safety</h3>
+
+<p>
+Proper handling and secure transportation reduce the risk of damage or loss.
+</p>
+
+<h2>Factors Affecting Trucking Costs</h2>
+
+<p>
+Several factors influence the cost of trucking services, including distance, cargo type, fuel prices, and shipment size.
+</p>
+
+<p>
+RoadLINX offers competitive pricing tailored to specific transportation needs.
+</p>
+
+<h3>Distance and Route</h3>
+
+<p>
+Longer distances and complex routes increase transportation costs.
+</p>
+
+<h3>Weight and Volume</h3>
+
+<p>
+Heavier and larger shipments require more resources and higher costs.
+</p>
+
+<h3>Fuel Prices</h3>
+
+<p>
+Fuel fluctuations directly impact shipping rates.
+</p>
+
+<h3>Service Type</h3>
+
+<p>
+Expedited and specialized services typically cost more than standard freight.
+</p>
+
+<h2>Challenges in the Trucking Industry</h2>
+
+<p>
+The trucking industry faces several challenges that impact efficiency and operations.
+</p>
+
+<p>
+RoadLINX addresses these challenges through advanced logistics planning and technology.
+</p>
+
+<h3>Driver Shortages</h3>
+
+<p>
+A shortage of qualified drivers can affect delivery schedules and capacity.
+</p>
+
+<h3>Fuel Price Volatility</h3>
+
+<p>
+Fluctuating fuel costs can impact overall transportation expenses.
+</p>
+
+<h3>Regulatory Compliance</h3>
+
+<p>
+Trucking companies must comply with safety and transportation regulations.
+</p>
+
+<h3>Weather Conditions</h3>
+
+<p>
+Severe weather can disrupt transportation schedules and routes.
+</p>
+
+<h2>Technology in Modern Trucking Services</h2>
+
+<p>
+Technology has transformed the trucking industry by improving efficiency, transparency, and communication.
+</p>
+
+<p>
+RoadLINX uses advanced logistics systems to enhance service quality and tracking capabilities.
+</p>
+
+<h3>Real-Time Tracking Systems</h3>
+
+<p>
+Customers can monitor shipments in real time for better visibility and control.
+</p>
+
+<h3>Route Optimization Software</h3>
+
+<p>
+Advanced systems help identify the most efficient delivery routes.
+</p>
+
+<h3>Digital Documentation</h3>
+
+<p>
+Electronic systems reduce paperwork and improve accuracy in logistics operations.
+</p>
+
+<h2>Industries That Rely on Trucking Companies</h2>
+
+<p>
+Many industries depend on trucking services for daily operations and supply chain management.
+</p>
+
+<h3>Retail Industry</h3>
+
+<p>
+Retail businesses rely on trucking for inventory distribution and product delivery.
+</p>
+
+<h3>Manufacturing Industry</h3>
+
+<p>
+Manufacturers depend on trucking for raw material supply and product shipment.
+</p>
+
+<h3>Construction Industry</h3>
+
+<p>
+Construction projects require transportation of heavy equipment and materials.
+</p>
+
+<h3>Food and Beverage Industry</h3>
+
+<p>
+Temperature-controlled trucking ensures safe delivery of perishable goods.
+</p>
+
+<h2>Why Choose Professional Trucking Companies</h2>
+
+<p>
+Choosing professional trucking companies ensures efficiency, safety, and reliability in transportation operations.
+</p>
+
+<p>
+RoadLINX provides comprehensive freight solutions designed to meet modern logistics demands.
+</p>
+
+<h3>Expert Logistics Support</h3>
+
+<p>
+Experienced teams ensure smooth coordination of shipments and deliveries.
+</p>
+
+<h3>Scalable Solutions</h3>
+
+<p>
+Trucking services can be scaled based on business growth and demand.
+</p>
+
+<h3>End-to-End Service</h3>
+
+<p>
+From pickup to delivery, professional companies handle the entire logistics process.
+</p>
+
+<h2>Final Thoughts on Trucking Companies Near Me</h2>
+
+<p>
+Trucking services are a vital part of modern commerce, ensuring that goods move efficiently across regions and industries. Reliable logistics providers help businesses maintain smooth operations, reduce costs, and improve customer satisfaction.
+</p>
+
+<p>
+RoadLINX delivers professional trucking and freight solutions designed to support businesses with efficient, safe, and dependable transportation services across North America.
+</p>
+              </div>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-truck"></i>
+                <h3>US to Canada Shipping</h3>
+                <p>Efficient cross-border transportation with customs clearance handled by our experts.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-flag-usa"></i>
+                <h3>Canada to US Shipping</h3>
+                <p>Reliable trucking services from all Canadian provinces to US destinations.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-trailer"></i>
+                <h3>Trucking Companies</h3>
+                <p>Comprehensive trucking solutions with a modern fleet and professional drivers.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Shipping Company</h3>
+                <p>Full-service logistics including LTL, FTL, and specialized freight services.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-road"></i>
+                <h3>Truck Transportation</h3>
+                <p>Nationwide coverage with temperature-controlled and dry van options.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-truck-pickup"></i>
+                <h3>Flatbed Trucking</h3>
+                <p>Specialized flatbed services for oversized or heavy equipment transport.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Need a reliable shipping partner? Contact us today for competitive rates and exceptional service.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> +1 (905) 392-7123</p>
+                <p><strong>Email:</strong> info@roadlinx.com</p>
+                <p><strong>Address:</strong> 501 Rowntree Dairy Rd Unit #4, Woodbridge, ON L4L 8H1, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:+19053927123" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.6216552535493!2d-79.55932159999999!3d43.78071200000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2ff7c3d306df%3A0x748a6400aad18e!2s501%20Rowntree%20Dairy%20Rd%20Unit%234%2C%20Woodbridge%2C%20ON%20L4L%208H1%2C%20Canada!5e0!3m2!1sen!2s!4v1735372651202!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About RoadLINX</h3>
+                    <p>Canadian leader in cross-border trucking with modern fleet and 24/7 tracking capabilities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Service Areas</h3>
+                    <p>Canada to USA Shipping</p>
+                    <p>USA to Canada Shipping</p>
+                    <p>Ontario Trucking</p>
+                    <p>North America Logistics</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>+1 (905) 392-7123</p>
+                    <p>info@roadlinx.com</p>
+                    <p>501 Rowntree Dairy Rd</p>
+                    <p>Woodbridge, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 RoadLINX Trucking Company. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
